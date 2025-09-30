@@ -1,0 +1,274 @@
+Microsoft Windows [Version 10.0.26100.4770]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -h localhost -u root -p
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.43 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| ecomerse           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> use ecomerse;
+Database changed
+mysql> desc customer;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cid     | int         | NO   | PRI | NULL    |       |
+| cname   | varchar(20) | YES  |     | NULL    |       |
+| cadress | varchar(50) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> create table product(pid int, pname varchar(20), price int, stock int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc product;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pid   | int         | YES  |     | NULL    |       |
+| pname | varchar(20) | YES  |     | NULL    |       |
+| price | int         | YES  |     | NULL    |       |
+| stock | int         | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> alter table product add primary key(pid);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc product;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pid   | int         | NO   | PRI | NULL    |       |
+| pname | varchar(20) | YES  |     | NULL    |       |
+| price | int         | YES  |     | NULL    |       |
+| stock | int         | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> create table sales(sid int, sdate int , quantity int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc sales;
++----------+------+------+-----+---------+-------+
+| Field    | Type | Null | Key | Default | Extra |
++----------+------+------+-----+---------+-------+
+| sid      | int  | YES  |     | NULL    |       |
+| sdate    | int  | YES  |     | NULL    |       |
+| quantity | int  | YES  |     | NULL    |       |
++----------+------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> alter table product add coloum catagory varchar(20);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'catagory varchar(20)' at line 1
+mysql> drop table customer;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table sales(cid int, cname varchar(20), address varchar(50), phoneno int);
+ERROR 1050 (42S01): Table 'sales' already exists
+mysql> create table customer(cid int, cname varchar(20), address varchar(50), phoneno int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc customer;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cid     | int         | YES  |     | NULL    |       |
+| cname   | varchar(20) | YES  |     | NULL    |       |
+| address | varchar(50) | YES  |     | NULL    |       |
+| phoneno | int         | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> alter table customer add primary key(cid);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc customer;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cid     | int         | NO   | PRI | NULL    |       |
+| cname   | varchar(20) | YES  |     | NULL    |       |
+| address | varchar(50) | YES  |     | NULL    |       |
+| phoneno | int         | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> desc product;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| pid   | int         | NO   | PRI | NULL    |       |
+| pname | varchar(20) | YES  |     | NULL    |       |
+| price | int         | YES  |     | NULL    |       |
+| stock | int         | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> desc sales;
++----------+------+------+-----+---------+-------+
+| Field    | Type | Null | Key | Default | Extra |
++----------+------+------+-----+---------+-------+
+| sid      | int  | YES  |     | NULL    |       |
+| sdate    | int  | YES  |     | NULL    |       |
+| quantity | int  | YES  |     | NULL    |       |
++----------+------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> insert into customer(cname, address, phoneno)values
+    -> ('Rohit','Pune',1234567890)
+    -> ('Om','Talegaon',1234567891)
+    -> ('Jay','Pune',1234567892);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '('Om','Talegaon',1234567891)
+('Jay','Pune',1234567892)' at line 3
+mysql> insert into customer(cname, address, phoneno)values
+    -> ('Rohit','Pune',1234567890);
+ERROR 1364 (HY000): Field 'cid' doesn't have a default value
+mysql> insert into customer(cid, cname, address, phoneno)values
+    -> (101,'Rohit','Pune',1234567890);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into customer(cid, cname, address, phoneno)values
+    -> (102,'Jay','Pune',1234567892);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into customer(cid, cname, address, phoneno)values
+    -> (103,'Jack','Talegaon',1234567898);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from customer;
++-----+-------+----------+------------+
+| cid | cname | address  | phoneno    |
++-----+-------+----------+------------+
+| 101 | Rohit | Pune     | 1234567890 |
+| 102 | Jay   | Pune     | 1234567892 |
+| 103 | Jack  | Talegaon | 1234567898 |
++-----+-------+----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> alter table product add catagory varchar(20);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from customer
+    -> where cid=101;
++-----+-------+---------+------------+
+| cid | cname | address | phoneno    |
++-----+-------+---------+------------+
+| 101 | Rohit | Pune    | 1234567890 |
++-----+-------+---------+------------+
+1 row in set (0.00 sec)
+
+mysql> alter table customer modify address varchar(20);
+Query OK, 3 rows affected (0.04 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> desc product;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| pid      | int         | NO   | PRI | NULL    |       |
+| pname    | varchar(20) | YES  |     | NULL    |       |
+| price    | int         | YES  |     | NULL    |       |
+| stock    | int         | YES  |     | NULL    |       |
+| catagory | varchar(20) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> insert into product(pid, pname, price, stock, catagory)values
+    -> (201,'Laptop', 50000, 12, 'Electronic');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into product(pid, pname, price, stock, catagory)values
+    -> (202,'Mouse', 500, 2, 'Electronic');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into product(pid, pname, price, stock, catagory)values
+    -> (203,'Pen', 5, 20, 'Statonary');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from product;
++-----+--------+-------+-------+------------+
+| pid | pname  | price | stock | catagory   |
++-----+--------+-------+-------+------------+
+| 201 | Laptop | 50000 |    12 | Electronic |
+| 202 | Mouse  |   500 |     2 | Electronic |
+| 203 | Pen    |     5 |    20 | Statonary  |
++-----+--------+-------+-------+------------+
+3 rows in set (0.00 sec)
+
+mysql> desc sales;
++----------+------+------+-----+---------+-------+
+| Field    | Type | Null | Key | Default | Extra |
++----------+------+------+-----+---------+-------+
+| sid      | int  | YES  |     | NULL    |       |
+| sdate    | int  | YES  |     | NULL    |       |
+| quantity | int  | YES  |     | NULL    |       |
++----------+------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> insert into sales(cid, sdate, quantity)values
+    -> (203,'Pen', 5, 20, 'Statonary');
+ERROR 1054 (42S22): Unknown column 'cid' in 'field list'
+mysql> insert into sales(cid, pid, sdate, quantity)values
+    -> (101, 203,2025-07-01, 5);
+ERROR 1054 (42S22): Unknown column 'cid' in 'field list'
+mysql> insert into sales(sid, sdate, quantity)values
+    -> (101, 2025-07-01, 5);
+Query OK, 1 row affected (0.05 sec)
+
+mysql> insert into sales(sid, sdate, quantity)values
+    -> (102, 2025-08-01, 1);
+Query OK, 1 row affected (0.05 sec)
+
+mysql> delete from product
+    -> where stock < 12;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from product;
++-----+--------+-------+-------+------------+
+| pid | pname  | price | stock | catagory   |
++-----+--------+-------+-------+------------+
+| 201 | Laptop | 50000 |    12 | Electronic |
+| 203 | Pen    |     5 |    20 | Statonary  |
++-----+--------+-------+-------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from customer
+    -> where address = 'Pune';
++-----+-------+---------+------------+
+| cid | cname | address | phoneno    |
++-----+-------+---------+------------+
+| 101 | Rohit | Pune    | 1234567890 |
+| 102 | Jay   | Pune    | 1234567892 |
++-----+-------+---------+------------+
+2 rows in set (0.00 sec)
+
+mysql> update product
+    -> set price=50000
+    -> ;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 2  Changed: 1  Warnings: 0

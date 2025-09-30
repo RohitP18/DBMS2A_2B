@@ -1,0 +1,161 @@
+Microsoft Windows [Version 10.0.26100.4770]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -h localhost -u root -p
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 17
+Server version: 8.0.43 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| demo1              |
+| ecomerse           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+6 rows in set (0.01 sec)
+
+mysql> use ecomerse;
+Database changed
+mysql> show tables;
++--------------------+
+| Tables_in_ecomerse |
++--------------------+
+| customer           |
+| product            |
+| sales              |
+| v1                 |
+| v2                 |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> desc customer
+    -> ;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| cid     | int         | NO   | PRI | NULL    |       |
+| cname   | varchar(20) | YES  |     | NULL    |       |
+| address | varchar(20) | YES  |     | NULL    |       |
+| phoneno | int         | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from customer;
++-----+-------+----------+------------+
+| cid | cname | address  | phoneno    |
++-----+-------+----------+------------+
+| 101 | Rohit | Mumbai   | 1234567890 |
+| 102 | Jay   | Pune     | 1234567892 |
+| 103 | Jack  | Talegaon | 1234567898 |
+| 104 | Raj   | Thane    |       NULL |
++-----+-------+----------+------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from product;
++-----+--------+-------+-------+------------+
+| pid | pname  | price | stock | catagory   |
++-----+--------+-------+-------+------------+
+| 201 | Laptop | 50000 |    12 | Electronic |
+| 203 | Pen    | 50000 |    20 | Statonary  |
++-----+--------+-------+-------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from sales;
++------+-------+----------+
+| sid  | sdate | quantity |
++------+-------+----------+
+|  101 |  2017 |        5 |
+|  102 |  2016 |        1 |
++------+-------+----------+
+2 rows in set (0.00 sec)
+
+mysql> create view v1 as cid, cname, address from customer;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'cid, cname, address from customer' at line 1
+mysql> create view v1 as select cid, cname, address from customer;
+ERROR 1050 (42S01): Table 'v1' already exists
+mysql> create view vi1 as select cid, cname, address from customer;
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> select * from vi1;
++-----+-------+----------+
+| cid | cname | address  |
++-----+-------+----------+
+| 101 | Rohit | Mumbai   |
+| 102 | Jay   | Pune     |
+| 103 | Jack  | Talegaon |
+| 104 | Raj   | Thane    |
++-----+-------+----------+
+4 rows in set (0.00 sec)
+
+mysql> update vi1 set address='Banglore' where cid=101;
+Query OK, 1 row affected (0.05 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from vi1 where cid=104;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into vi1(cid, name, address) values(104, 'Ram', 'Kolhapur');
+ERROR 1054 (42S22): Unknown column 'name' in 'field list'
+mysql> insert into vi1(cid, cname, address) values(104, 'Ram', 'Kolhapur');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> create view vi2 as select pid, pname, stock from product where stock >10;;
+Query OK, 0 rows affected (0.01 sec)
+
+ERROR:
+No query specified
+
+mysql> create view vi2 as select pid, pname, stock from product where stock >10;
+ERROR 1050 (42S01): Table 'vi2' already exists
+mysql> select * from vi2;
++-----+--------+-------+
+| pid | pname  | stock |
++-----+--------+-------+
+| 201 | Laptop |    12 |
+| 203 | Pen    |    20 |
++-----+--------+-------+
+2 rows in set (0.00 sec)
+
+mysql> create index id on customer(cid);
+Query OK, 0 rows affected, 1 warning (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 1
+
+mysql> create index id on product(pid);
+Query OK, 0 rows affected, 1 warning (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 1
+
+mysql> show index from product;
++---------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table   | Non_unique | Key_name | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++---------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| product |          0 | PRIMARY  |            1 | pid         | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| product |          1 | xyz      |            1 | pid         | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| product |          1 | id       |            1 | pid         | A         |           2 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++---------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+3 rows in set (0.05 sec)
+
+mysql> show index from customer;
++----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table    | Non_unique | Key_name | Seq_in_index | Column_name | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| customer |          0 | PRIMARY  |            1 | cid         | A         |           3 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| customer |          1 | abc      |            1 | cid         | A         |           4 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| customer |          1 | id       |            1 | cid         | A         |           4 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++----------+------------+----------+--------------+-------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+3 rows in set (0.05 sec)
+
+mysql>
